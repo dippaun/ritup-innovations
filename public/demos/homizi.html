@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homizi — Rooms & flatmates</title>
+<style>
+  :root { --g:#0e7a45; --ink:#1c1915; --paper:#f6f3ec; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family: Georgia, "Iowan Old Style", serif; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:18px 28px; position:sticky; top:0; background:rgba(246,243,236,.92); border-bottom:1px solid #e4ddd0; font-family: "Segoe UI", Helvetica, sans-serif; font-size:14px; }
+  nav strong { letter-spacing:.12em; font-weight:600; }
+  nav a { color:inherit; text-decoration:none; margin-left:18px; }
+  .hero { padding:48px 28px 20px; display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:end; }
+  h1 { font-weight:400; font-size:64px; line-height:.92; margin:0; }
+  .lede { font-family:"Segoe UI", Helvetica, sans-serif; font-size:18px; max-width:36ch; }
+  .tabs { display:flex; gap:8px; padding:8px 28px 18px; font-family:"Segoe UI", Helvetica, sans-serif; }
+  .tabs button { border:1px solid #d9d0c2; background:#fff; border-radius:999px; padding:8px 14px; cursor:pointer; }
+  .tabs button.on { background:var(--g); color:#fff; border-color:var(--g); }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; padding:0 28px 48px; }
+  article { background:#fff; border-radius:16px; overflow:hidden; border:1px solid #eadfce; }
+  article img { width:100%; height:220px; object-fit:cover; display:block; }
+  article div { padding:14px 16px 18px; font-family:"Segoe UI", Helvetica, sans-serif; }
+  .badge { color:var(--g); font-size:12px; letter-spacing:.14em; text-transform:uppercase; }
+  .price { font-size:20px; margin:6px 0 0; }
+  .band { margin:0 28px 60px; padding:28px; background:#123c28; color:#f3fff6; border-radius:18px; display:flex; justify-content:space-between; gap:20px; }
+  .band strong { font-size:42px; font-weight:400; }
+</style>
+</head>
+<body>
+<nav><strong>HOMIZI</strong><span><a href="#list">Search</a><a href="#list">List a room</a><a>Ahmedabad</a></span></nav>
+<header class="hero">
+  <h1>Find the room.<br>Meet the people.</h1>
+  <p class="lede">A calm marketplace for rooms, flatmates, owners and brokers. Verified profiles. No cold calls.</p>
+</header>
+<div class="tabs" id="tabs">
+  <button class="on" data-city="all">All cities</button>
+  <button data-city="ahmedabad">Ahmedabad</button>
+  <button data-city="pune">Pune</button>
+  <button data-city="mumbai">Mumbai</button>
+</div>
+<section class="grid" id="list">
+  <article data-city="ahmedabad"><img src="../images/projects/project-02.jpg" alt="Sunlit shared flat"><div><span class="badge">Verified · 92% fit</span><h2>Navrangpura · 2BHK</h2><p class="price">Rs 18,000 · shared</p></div></article>
+  <article data-city="ahmedabad"><img src="../images/projects/project-01.jpg" alt="Terrace house"><div><span class="badge">Owner listed</span><h2>Bopal · private room</h2><p class="price">Rs 11,500 · single</p></div></article>
+  <article data-city="pune"><img src="../images/projects/project-11.jpg" alt="Concrete residence"><div><span class="badge">Broker · verified</span><h2>Kothrud · room</h2><p class="price">Rs 14,200 · single</p></div></article>
+  <article data-city="mumbai"><img src="../images/projects/project-02.jpg" alt="City flat"><div><span class="badge">PG · 81% fit</span><h2>Andheri · triple</h2><p class="price">Rs 9,800 · share</p></div></article>
+</section>
+<section class="band"><div><p>In-app chat. Phone OTP. Five roles, one score.</p></div><strong>Live in 12 cities.</strong></section>
+<script>
+  const buttons = document.querySelectorAll('#tabs button')
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    buttons.forEach((n) => n.classList.remove('on'))
+    b.classList.add('on')
+    const city = b.dataset.city
+    document.querySelectorAll('#list article').forEach((card) => {
+      card.style.display = city === 'all' || card.dataset.city === city ? '' : 'none'
+    })
+  }))
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+/** Twelve live ventures. Order alternates light and dark around the ring. */
+export const SITES = [
+  {
+    id: 'homizi',
+    name: 'Homizi',
+    slug: 'homizi',
+    demo: 'homizi.html',
+    video: 'demo-01.mp4',
+    poster: 'poster-01.jpg',
+    sub: 'Rooms, flatmates and brokers, matched across Indian cities.',
+    quote: 'The right room, and the person who belongs in it.',
+    glow: '#1f8a4c',
+    light: true
+  },
+  {
+    id: 'sabarmati',
+    name: 'Sabarmati Crest',
+    slug: 'sabarmati-crest',
+    demo: 'sabarmati-crest.html',
+    video: 'demo-02.mp4',
+    poster: 'poster-02.jpg',
+    sub: 'Limestone residences along the river, cut in gold light.',
+    quote: 'A house that keeps the afternoon.',
+    glow: '#c4a574',
+    light: false
+  },
+  {
+    id: 'solano',
+    name: 'Solano',
+    slug: 'solano',
+    demo: 'solano.html',
+    video: 'demo-03.mp4',
+    poster: 'poster-03.jpg',
+    sub: 'A Swiss-white shop for one object at a time.',
+    quote: 'Fewer things. Better made.',
+    glow: '#f4f1ea',
+    light: true
+  },
+  {
+    id: 'aeroforce',
+    name: 'AeroForce',
+    slug: 'aeroforce',
+    demo: 'aeroforce.html',
+    video: 'demo-04.mp4',
+    poster: 'poster-04.jpg',
+    sub: 'Slate and obsidian. The craft, in telemetry.',
+    quote: 'Measured in silence and altitude.',
+    glow: '#9bb0c9',
+    light: false
+  },
+  {
+    id: 'eclose',
+    name: 'Éclose',
+    slug: 'eclose',
+    demo: 'eclose.html',
+    video: 'demo-05.mp4',
+    poster: 'poster-05.jpg',
+    sub: 'A black botanical atelier. Petals, night, and type.',
+    quote: 'Let it bloom where the light ends.',
+    glow: '#f3e6ea',
+    light: false
+  },
+  {
+    id: 'molt',
+    name: 'MOLT',
+    slug: 'molt',
+    demo: 'molt.html',
+    video: 'demo-06.mp4',
+    poster: 'poster-06.jpg',
+    sub: 'Outerwear cut like architecture. No ornament.',
+    quote: 'Shed the day. Keep the structure.',
+    glow: '#d7d2cb',
+    light: false
+  },
+  {
+    id: 'night',
+    name: 'The Night Shift',
+    slug: 'night-shift',
+    demo: 'night-shift.html',
+    video: 'demo-07.mp4',
+    poster: 'poster-07.jpg',
+    sub: 'A field journal for photographers who work after dusk.',
+    quote: 'We leave when the light is gone.',
+    glow: '#e7d7b1',
+    light: false
+  },
+  {
+    id: 'kinetix',
+    name: 'Kinetix',
+    slug: 'kinetix',
+    demo: 'kinetix.html',
+    video: 'demo-08.mp4',
+    poster: 'poster-08.jpg',
+    sub: 'A white lab for humanoid machines and the people beside them.',
+    quote: 'A body, built for the shift.',
+    glow: '#ff6a1a',
+    light: true
+  },
+  {
+    id: 'verve',
+    name: 'Verve Bio',
+    slug: 'verve-bio',
+    demo: 'verve-bio.html',
+    video: 'demo-09.mp4',
+    poster: 'poster-09.jpg',
+    sub: 'Clinical white diagnostics. Cards, not clutter.',
+    quote: 'The number, and nothing around it.',
+    glow: '#d9efe8',
+    light: true
+  },
+  {
+    id: 'helios',
+    name: 'Helios Grid',
+    slug: 'helios-grid',
+    demo: 'helios-grid.html',
+    video: 'demo-10.mp4',
+    poster: 'poster-10.jpg',
+    sub: 'Solar yards and the lines that carry them after dusk.',
+    quote: 'The day, stored.',
+    glow: '#e7b15a',
+    light: false
+  },
+  {
+    id: 'chroma',
+    name: 'Chroma',
+    slug: 'chroma',
+    demo: 'chroma.html',
+    video: 'demo-11.mp4',
+    poster: 'poster-11.jpg',
+    sub: 'A chartreuse studio. Type that will not sit still.',
+    quote: 'Color with a pulse.',
+    glow: '#d6ff3e',
+    light: true
+  },
+  {
+    id: 'aether',
+    name: 'Aether Cloud',
+    slug: 'aether-cloud',
+    demo: 'aether-cloud.html',
+    video: 'demo-12.mp4',
+    poster: 'poster-12.jpg',
+    sub: 'Midnight compute for models that are not allowed to sleep.',
+    quote: 'The cluster stays up.',
+    glow: '#8ea2ff',
+    light: false
+  }
+]
