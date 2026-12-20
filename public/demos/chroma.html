@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chroma</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; background:#dff25a; color:#111; font-family: Georgia, "Iowan Old Style", serif; overflow-x:hidden; }
+  nav { display:flex; justify-content:space-between; padding:16px 20px; font-family:"Segoe UI", Helvetica, sans-serif; letter-spacing:.16em; font-size:12px; }
+  h1 { font-size:20vw; line-height:.78; margin:0; padding:0 12px; letter-spacing:-.06em; animation:slide 7s ease-in-out infinite alternate; }
+  @keyframes slide { from { transform:translateX(0); } to { transform:translateX(-6vw); } }
+  .work { background:#111; color:#dff25a; padding:48px 24px 30vh; }
+  .work article { display:grid; grid-template-columns:120px 1fr; gap:16px; border-top:1px solid #333; padding:22px 0; }
+  h2 { margin:0; font-weight:400; font-size:40px; }
+  img { width:100%; height:46vh; object-fit:cover; display:block; margin-top:10px; }
+</style>
+</head>
+<body>
+<nav><span>CHROMA</span><span>STUDIO</span></nav>
+<h1>CHROMA MOVES.</h1>
+<section class="work">
+  <article><span>01</span><div><h2>Signal</h2><p>A mark that can be read from a moving train.</p></div></article>
+  <article><span>02</span><div><h2>Field</h2><img src="../images/projects/project-07.jpg" alt="A field of hard yellow light"><p>Color taken from the ground, not a swatch book.</p></div></article>
+  <article><span>03</span><div><h2>Type</h2><p>Letters big enough to be architecture.</p></div></article>
+</section>
+</body>
+</html>

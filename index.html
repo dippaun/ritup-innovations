@@ -3,111 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Ritup Innovations — Trending Projects</title>
-  <meta name="description" content="Ritup Innovations is Deep Paun's venture studio. Descend a rotunda of trending companies — Homizi and the 2026 slate — and pull any screen off the wall.">
-  <meta name="theme-color" content="#070605">
-  <meta property="og:title" content="Ritup Innovations — Trending Projects">
-  <meta property="og:description" content="A cylindrical well of trending ventures. Scroll to descend. Pull any screen off the wall.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="./brand-mark.jpg">
+  <title>Ritup Innovations — The Rotunda</title>
+  <meta name="description" content="A pure-black well of 180 live venture sites. Scroll to descend. Pull a screen off the wall. Step inside.">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="./brand-mark.jpg">
 </head>
 <body>
-  <a class="skip" href="#stage">Skip to the open venture</a>
-  <h1 class="sr-only">Ritup Innovations — Trending Projects</h1>
-
-  <div id="boot" role="status" aria-live="polite">
-    <img src="./favicon.svg" alt="" width="64" height="64">
-    <p>RITUP INNOVATIONS</p>
-    <small>Opening the rotunda</small>
-  </div>
-
-  <canvas id="view" aria-label="Rotunda of 180 trending project screens. Scroll to descend the shaft. Activate a screen to inspect a venture."></canvas>
-
-  <header class="hud" id="hud">
-    <a class="brand" href="#top" aria-label="Ritup Innovations, back to the mouth of the shaft">
-      <img class="brand__mark" src="./favicon.svg" alt="" width="36" height="36">
-      <span class="brand__name"><span class="brand__full">RITUP INNOVATIONS</span><span class="brand__short">RITUP</span></span>
-    </a>
-    <div class="hud__center">
-      <p class="kicker" id="depthLabel">Mouth of the shaft</p>
-      <p class="title">Trending Projects</p>
-    </div>
-    <div class="hud__actions">
-      <button type="button" class="textbtn" id="indexBtn" aria-expanded="false" aria-controls="index">Index</button>
-      <button type="button" class="textbtn textbtn--solid" id="buildBtn">Build With Us</button>
-    </div>
+  <canvas id="view" aria-label="Rotunda of 180 live venture websites. Scroll to descend the well."></canvas>
+  <header class="top">
+    <a class="brand" href="#top">Ritup Innovations</a>
+    <p id="stats" aria-live="polite">60 FPS | DEPTH 0.0 M | 180 SCREENS</p>
   </header>
-
-  <p class="lede" id="lede">Scroll to descend the shaft. The rotunda rolls as you move. Pull any screen off the wall.</p>
-  <p class="floor-copy" id="floorCopy" hidden>
-    <span>Amber floor</span>
-    <strong>A lone figure at the base of the rotunda.</strong>
-    Deep Paun · Venture studio
-  </p>
-
-  <div class="rail" aria-hidden="true"><span id="progress"></span></div>
-  <div id="tip" hidden></div>
-
-  <div id="index" class="index" hidden>
-    <div class="index__panel" role="dialog" aria-modal="true" aria-labelledby="indexTitle">
-      <header class="index__head">
-        <div>
-          <p class="kicker">Eighteen ventures</p>
-          <h2 id="indexTitle">Trending index</h2>
-        </div>
-        <button type="button" class="iconbtn" id="indexClose" aria-label="Close index">×</button>
-      </header>
-      <div class="index__grid" id="indexGrid"></div>
+  <p class="credo" id="credo">Every screen is a working site.</p>
+  <nav class="vindex" id="vindex" aria-label="Ventures"></nav>
+  <aside id="dock" hidden>
+    <p class="dock__count" id="dockCount">01 — 12</p>
+    <h1 id="dockTitle"></h1>
+    <p id="dockSub"></p>
+    <p class="dock__quote" id="dockQuote"></p>
+    <button type="button" id="stepInside">Step inside →</button>
+  </aside>
+  <div id="pills" hidden>
+    <button type="button" id="hangBack">Hang it back</button>
+    <button type="button" id="stepInside2">Step inside</button>
+  </div>
+  <div id="viewer" hidden>
+    <div class="viewer__bar">
+      <button type="button" id="viewerPrev">Prev</button>
+      <span id="viewerName"></span>
+      <button type="button" id="viewerNext">Next</button>
+      <button type="button" id="viewerBack">Back to Rotunda</button>
     </div>
+    <iframe id="viewerFrame" title="Live venture website"></iframe>
   </div>
-
-  <div id="stage" class="stage" hidden>
-    <div class="stage__preview" id="preview" aria-live="polite"></div>
-    <aside class="stage__meta" id="meta" aria-labelledby="ventureName">
-      <p class="stage__badge" id="ventureBadge">Trending #1</p>
-      <p class="stage__cat" id="ventureCat"></p>
-      <h2 id="ventureName"></h2>
-      <p class="stage__tag" id="ventureTag"></p>
-      <dl class="metrics" id="ventureMetrics"></dl>
-      <ul class="stack" id="ventureStack"></ul>
-      <p class="case" id="ventureCase" hidden></p>
-      <div class="stage__cta">
-        <button type="button" class="btn btn--amber" id="exploreBtn">Explore Venture</button>
-        <button type="button" class="btn btn--ghost" id="stageBuild">Build With Us</button>
-      </div>
-      <div class="flip">
-        <button type="button" class="iconbtn" id="prevBtn" aria-label="Previous venture">←</button>
-        <span id="flipCount">1 / 18</span>
-        <button type="button" class="iconbtn" id="nextBtn" aria-label="Next venture">→</button>
-      </div>
-      <p class="hint">Flip with ← →, scroll, or swipe</p>
-    </aside>
-    <button type="button" class="stage__close iconbtn" id="stageClose" aria-label="Return the screen to the wall">×</button>
-  </div>
-
-  <div id="fallback" class="fallback" hidden>
-    <h2>Trending Projects</h2>
-    <p>This display needs WebGL to enter the rotunda. The venture index is still here.</p>
-    <div id="fallbackList"></div>
-  </div>
-
-  <dialog id="contact">
-    <form method="dialog">
-      <p class="kicker">Ritup Innovations</p>
-      <h2>Build with us</h2>
-      <p>Tell Deep Paun's studio about the company you want to make. The next venture starts with a note.</p>
-      <a class="mail" href="mailto:founders@ritupinnovations.com?subject=Building%20with%20Ritup%20Innovations">founders@ritupinnovations.com</a>
-      <div class="stage__cta">
-        <button type="button" class="btn btn--amber" id="copyEmail" value="copy">Copy email</button>
-        <button type="submit" class="btn btn--ghost" value="close">Close</button>
-      </div>
-      <p class="hint" id="copyStatus" role="status"></p>
-    </form>
-  </dialog>
-
-  <div id="scroll-rail" aria-hidden="true"></div>
+  <div id="scrollpad" aria-hidden="true"></div>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solano — The Vessel</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f7f6f3; color:#161616; font-family:"Segoe UI", Helvetica, Arial, sans-serif; }
+  nav { display:flex; justify-content:space-between; padding:18px 28px; font-size:13px; letter-spacing:.14em; }
+  nav a { color:inherit; text-decoration:none; margin-left:16px; }
+  .product { display:grid; grid-template-columns:1.2fr .8fr; gap:32px; padding:10px 28px 40px; }
+  .gallery img { width:100%; display:block; background:#fff; }
+  .gallery img + img { margin-top:12px; }
+  h1 { font-family: Georgia, serif; font-weight:400; font-size:48px; margin:12px 0; }
+  .price { font-size:20px; }
+  .sizes { display:flex; gap:8px; margin:18px 0; }
+  .sizes button { width:44px; height:44px; border:1px solid #ccc; background:#fff; cursor:pointer; }
+  .sizes button.on { background:#161616; color:#fff; }
+  .buy { background:#161616; color:#fff; border:0; padding:14px 22px; width:100%; cursor:pointer; letter-spacing:.12em; }
+  .note { min-height:24px; }
+  .story { padding:20px 28px 80px; max-width:62ch; line-height:1.6; }
+</style>
+</head>
+<body>
+<nav><span>SOLANO</span><span><a>Shop</a><a>Journal</a><a id="bag">Bag (0)</a></span></nav>
+<main class="product">
+  <div class="gallery">
+    <img src="../images/projects/project-02.jpg" alt="Solano vessel in a white room">
+    <img src="../images/projects/project-11.jpg" alt="Detail of the stone base">
+  </div>
+  <div>
+    <p>OBJECT 04</p>
+    <h1>The Vessel</h1>
+    <p class="price">CHF 280</p>
+    <p>Thrown in small batches. A single glaze. Meant to be used every day.</p>
+    <div class="sizes">
+      <button class="on" data-size="S">S</button>
+      <button data-size="M">M</button>
+      <button data-size="L">L</button>
+    </div>
+    <button class="buy" id="add" type="button">Add to cart</button>
+    <p class="note" id="note"></p>
+  </div>
+</main>
+<p class="story">Solano makes one thing at a time, in a room with north light. No collections. No drops. When this vessel is gone, the page comes down.</p>
+<script>
+  let size = 'S', count = 0
+  document.querySelectorAll('.sizes button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.sizes button').forEach((n) => n.classList.remove('on'))
+    b.classList.add('on'); size = b.dataset.size
+  }))
+  document.getElementById('add').addEventListener('click', () => {
+    count += 1
+    document.getElementById('bag').textContent = 'Bag (' + count + ')'
+    document.getElementById('note').textContent = size + ' added.'
+  })
+</script>
+</body>
+</html>
