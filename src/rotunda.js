@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { paintProject } from './paint.js'
+import { paintProject, loadImages } from './paint.js'
 
 const RINGS = 12
 const PER_RING = 15
@@ -32,21 +32,25 @@ uniform float uPlay;
 uniform float uHover;
 varying vec2 vUv;
 void main() {
-  vec4 tex = texture2D(uMap, vUv);
-  vec3 color = tex.rgb;
+  float speed = 0.16 + uPlay * 0.62;
+  float zoom = 1.085 + 0.04 * sin(uTime * speed);
+  vec2 uv = (vUv - 0.5) / zoom + 0.5;
+  uv.x += 0.016 * sin(uTime * speed * 0.7);
+  uv.y += 0.011 * cos(uTime * speed * 0.55);
+  vec3 color = texture2D(uMap, clamp(uv, 0.0, 1.0)).rgb;
 
-  float x0 = 0.08;
-  float x1 = 0.92;
+  float sweep = abs(fract(vUv.x * 0.32 + vUv.y * 0.07 - uTime * (0.035 + uPlay * 0.1)) - 0.5);
+  float spec = smoothstep(0.016, 0.0, sweep);
+  color += spec * vec3(1.0, 0.94, 0.84) * 0.18;
+
   float head = fract(uTime * (0.12 + uPlay));
-  float inTrack = step(vUv.y, 0.016) * step(0.008, vUv.y) * step(x0, vUv.x) * step(vUv.x, x1);
-  float filled = step(vUv.x, x0 + (x1 - x0) * head);
-  color = mix(color, vec3(1.0, 0.74, 0.38), inTrack * filled);
+  float track = step(vUv.y, 0.018) * step(0.01, vUv.y) * step(0.08, vUv.x) * step(vUv.x, 0.92);
+  float filled = step(vUv.x, 0.08 + 0.84 * head);
+  color = mix(color, vec3(1.0, 0.76, 0.4), track * filled);
 
-  float e = 0.0045;
+  float e = 0.004;
   float edge = step(vUv.x, e) + step(1.0 - e, vUv.x) + step(vUv.y, e) + step(1.0 - e, vUv.y);
-  edge = clamp(edge, 0.0, 1.0);
-  color = mix(color, vec3(1.0, 0.82, 0.48), edge * uHover);
-
+  color = mix(color, vec3(1.0, 0.84, 0.55), clamp(edge, 0.0, 1.0) * uHover);
   color *= uDim;
   gl_FragColor = vec4(color, 1.0);
   #include <colorspace_fragment>
@@ -64,36 +68,6 @@ function smoother(t) {
 
 function clamp(v, a, b) {
   return Math.min(b, Math.max(a, v))
-}
-
-function makeFigure() {
-  const group = new THREE.Group()
-  const bodyMat = new THREE.MeshBasicMaterial({ color: 0x050403 })
-  const rimMat = new THREE.MeshBasicMaterial({ color: 0xff9a3c, side: THREE.BackSide })
-
-  function part(geo, x, y, z, s) {
-    const scale = s || 1
-    const rim = new THREE.Mesh(geo, rimMat)
-    rim.position.set(x, y, z)
-    rim.scale.setScalar(scale * 1.045)
-    const body = new THREE.Mesh(geo, bodyMat)
-    body.position.set(x, y, z)
-    body.scale.setScalar(scale)
-    group.add(rim)
-    group.add(body)
-  }
-
-  part(new THREE.SphereGeometry(0.075, 18, 14), -0.11, 0.08, 0.03)
-  part(new THREE.SphereGeometry(0.075, 18, 14), 0.12, 0.08, -0.01)
-  part(new THREE.CapsuleGeometry(0.075, 0.46, 6, 10), -0.11, 0.4, 0)
-  part(new THREE.CapsuleGeometry(0.075, 0.46, 6, 10), 0.12, 0.4, 0)
-  part(new THREE.CylinderGeometry(0.2, 0.36, 0.82, 16), 0, 1.02, 0)
-  part(new THREE.SphereGeometry(0.2, 18, 14), 0, 1.36, 0)
-  part(new THREE.SphereGeometry(0.125, 20, 16), 0, 1.66, 0.02)
-  part(new THREE.CapsuleGeometry(0.05, 0.38, 4, 8), -0.32, 1.02, 0.03)
-  part(new THREE.CapsuleGeometry(0.05, 0.38, 4, 8), 0.32, 1.02, 0.01)
-  group.position.set(0, 0, -0.15)
-  return group
 }
 
 function stoneTexture(renderer) {
@@ -223,9 +197,18 @@ export async function createRotunda(canvas, projects, hooks) {
   renderer.setClearColor(0x070605, 1)
 
   const maxAniso = renderer.capabilities.getMaxAnisotropy()
+  const photos = await loadImages()
+  const base = import.meta.env.BASE_URL
+  const observerTex = await new THREE.TextureLoader().loadAsync(base + 'images/observer.png')
+  observerTex.colorSpace = THREE.SRGBColorSpace
+  observerTex.anisotropy = maxAniso
+  observerTex.generateMipmaps = true
+  observerTex.minFilter = THREE.LinearMipmapLinearFilter
+  observerTex.magFilter = THREE.LinearFilter
+  observerTex.needsUpdate = true
   const textures = []
   for (let i = 0; i < projects.length; i++) {
-    const painted = paintProject(projects[i])
+    const painted = paintProject(projects[i], photos)
     const tex = new THREE.CanvasTexture(painted)
     tex.colorSpace = THREE.SRGBColorSpace
     tex.anisotropy = maxAniso
@@ -240,56 +223,182 @@ export async function createRotunda(canvas, projects, hooks) {
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(48, 1, 0.08, 90)
 
-  const stone = stoneTexture(renderer)
-  const shaftGeo = new THREE.CylinderGeometry(SHAFT_R1, SHAFT_R0, SHAFT_H, 72, 1, true)
-  shaftGeo.translate(0, SHAFT_H / 2, 0)
-  const shaftMat = new THREE.MeshStandardMaterial({
-    color: 0x6a5c4e,
-    map: stone,
-    roughness: 0.9,
-    metalness: 0.02,
-    side: THREE.BackSide
+  const shaftMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    uniforms: { uTime: { value: 0 }, uGlow: { value: 0 } },
+    vertexShader: `
+      varying vec2 vUv;
+      varying vec3 vWorld;
+      void main() {
+        vUv = uv;
+        vec4 wpos = modelMatrix * vec4(position, 1.0);
+        vWorld = wpos.xyz;
+        gl_Position = projectionMatrix * viewMatrix * wpos;
+      }
+    `,
+    fragmentShader: `
+      varying vec2 vUv;
+      varying vec3 vWorld;
+      uniform float uTime;
+      uniform float uGlow;
+      void main() {
+        float ribs = abs(sin(vUv.x * 240.0));
+        float flute = smoothstep(0.18, 0.92, ribs);
+        vec3 concrete = mix(vec3(0.012, 0.011, 0.01), vec3(0.075, 0.068, 0.06), flute);
+        float amberH = smoothstep(11.0, 0.15, vWorld.y);
+        float spec = pow(flute, 3.5) * (0.06 + amberH * 0.4 + uGlow * 0.25);
+        vec3 col = concrete;
+        col += vec3(1.0, 0.52, 0.16) * amberH * (0.04 + flute * 0.14);
+        col += vec3(1.0, 0.8, 0.5) * spec;
+        col += vec3(1.0, 0.62, 0.22) * (0.5 + 0.5 * sin(vWorld.y * 0.4 - uTime * 0.2)) * uGlow * 0.04;
+        gl_FragColor = vec4(col, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }
+    `
   })
-  const shaft = new THREE.Mesh(shaftGeo, shaftMat)
-  scene.add(shaft)
+  const shaftGeo = new THREE.CylinderGeometry(SHAFT_R1, SHAFT_R0, SHAFT_H, 96, 1, true)
+  shaftGeo.translate(0, SHAFT_H / 2, 0)
+  scene.add(new THREE.Mesh(shaftGeo, shaftMat))
 
   const lip = new THREE.Mesh(
-    new THREE.TorusGeometry(SHAFT_R1, 0.07, 12, 80),
-    new THREE.MeshBasicMaterial({ color: 0xe7d3b0 })
+    new THREE.TorusGeometry(SHAFT_R1, 0.055, 12, 90),
+    new THREE.MeshBasicMaterial({ color: 0x2a241c })
   )
   lip.rotation.x = Math.PI / 2
-  lip.position.y = SHAFT_H - 0.05
+  lip.position.y = SHAFT_H - 0.04
   scene.add(lip)
 
-  const floor = new THREE.Mesh(
-    new THREE.CircleGeometry(SHAFT_R0 + 0.4, 72),
-    new THREE.MeshBasicMaterial({ map: floorTexture(renderer), toneMapped: false })
-  )
+  const floorMat = new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uGlow: { value: 1 } },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      varying vec2 vUv;
+      uniform float uTime;
+      uniform float uGlow;
+      void main() {
+        vec2 p = vUv - vec2(0.5);
+        float r = length(p);
+        float speck = fract(sin(dot(floor(vUv * 110.0), vec2(12.9898, 78.233))) * 43758.5453);
+        vec3 stone = vec3(0.018, 0.015, 0.013) + step(0.945, speck) * 0.04;
+        float pool = smoothstep(0.46, 0.02, r);
+        float core = smoothstep(0.2, 0.0, r);
+        vec3 amber = vec3(0.55, 0.24, 0.06) * pool + vec3(0.9, 0.5, 0.16) * core * 0.45;
+        float sheen = pow(max(0.0, 1.0 - r * 1.7), 2.2);
+        float sweep = pow(max(0.0, sin(p.x * 7.0 + uTime * 0.4)), 16.0) * sheen;
+        vec3 col = stone + amber * (0.7 + uGlow * 0.45);
+        col += vec3(1.0, 0.78, 0.45) * sweep * 0.14;
+        col *= smoothstep(0.55, 0.12, r);
+        gl_FragColor = vec4(col, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }
+    `
+  })
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(SHAFT_R0 + 0.55, 80), floorMat)
   floor.rotation.x = -Math.PI / 2
-  floor.position.y = 0.01
+  floor.position.y = 0.0
   scene.add(floor)
 
-  scene.add(makeFigure())
+  const obsH = 1.96
+  const obsW = obsH * (observerTex.image.width / observerTex.image.height)
+  const observer = new THREE.Mesh(
+    new THREE.PlaneGeometry(obsW, obsH),
+    new THREE.MeshBasicMaterial({
+      map: observerTex,
+      transparent: true,
+      alphaTest: 0.08,
+      depthWrite: true,
+      toneMapped: false
+    })
+  )
+  observer.position.set(0, obsH / 2, -0.02)
+  observer.rotation.y = Math.PI
+  scene.add(observer)
 
+  const shadowCanvas = document.createElement('canvas')
+  shadowCanvas.width = 256
+  shadowCanvas.height = 256
+  const sg = shadowCanvas.getContext('2d')
+  const shadowGrad = sg.createRadialGradient(128, 128, 8, 128, 128, 122)
+  shadowGrad.addColorStop(0, 'rgba(0,0,0,0.62)')
+  shadowGrad.addColorStop(1, 'rgba(0,0,0,0)')
+  sg.fillStyle = shadowGrad
+  sg.fillRect(0, 0, 256, 256)
+  const shadowTex = new THREE.CanvasTexture(shadowCanvas)
   const shadow = new THREE.Mesh(
-    new THREE.CircleGeometry(0.46, 32),
-    new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.55 })
+    new THREE.PlaneGeometry(1.25, 0.46),
+    new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, toneMapped: false })
   )
   shadow.rotation.x = -Math.PI / 2
-  shadow.position.set(0, 0.03, -0.12)
+  shadow.position.set(0, 0.015, 0.08)
   scene.add(shadow)
 
-  scene.add(new THREE.AmbientLight(0x3a3128, 0.35))
-  scene.add(new THREE.HemisphereLight(0xc5d0de, 0x3a2416, 0.45))
-  const sky = new THREE.DirectionalLight(0xd5e2f2, 1.35)
-  sky.position.set(-2, 30, 4)
-  scene.add(sky)
-  const pool = new THREE.PointLight(0xff8a2a, 90, 16, 2)
-  pool.position.set(0, 1.6, 0.4)
-  scene.add(pool)
-  const key = new THREE.PointLight(0xffb15a, 140, 26, 2)
-  key.position.set(0, 3.2, 5.2)
-  scene.add(key)
+  const shaftLights = []
+  ;[[-2.7, 0.6, 14, 1.35], [2.75, 0.35, 15, 1.45]].forEach(([x, z, height, radius]) => {
+    const geo = new THREE.CylinderGeometry(radius * 0.12, radius, height, 20, 1, true)
+    const mat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      uniforms: { uTime: { value: 0 } },
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: `
+        varying vec2 vUv;
+        uniform float uTime;
+        void main() {
+          float v = vUv.y;
+          float pulse = 0.72 + 0.28 * sin(uTime * 0.55 + v * 5.0);
+          float alpha = smoothstep(0.0, 0.18, v) * smoothstep(1.0, 0.25, v) * 0.055 * pulse;
+          gl_FragColor = vec4(1.0, 0.58, 0.18, alpha);
+        }
+      `
+    })
+    const beam = new THREE.Mesh(geo, mat)
+    beam.position.set(x, height * 0.42, z)
+    scene.add(beam)
+    shaftLights.push(mat)
+  })
+
+  const dustCount = 220
+  const dustPositions = new Float32Array(dustCount * 3)
+  for (let i = 0; i < dustCount; i++) {
+    const a = Math.random() * Math.PI * 2
+    const rad = 0.4 + Math.random() * 4.1
+    dustPositions[i * 3] = Math.cos(a) * rad
+    dustPositions[i * 3 + 1] = 0.25 + Math.random() * 13.5
+    dustPositions[i * 3 + 2] = Math.sin(a) * rad
+  }
+  const dustGeo = new THREE.BufferGeometry()
+  dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3))
+  const mote = document.createElement('canvas')
+  mote.width = 32
+  mote.height = 32
+  const mg = mote.getContext('2d')
+  const mgd = mg.createRadialGradient(16, 16, 0, 16, 16, 15)
+  mgd.addColorStop(0, 'rgba(255,226,180,1)')
+  mgd.addColorStop(0.45, 'rgba(255,176,80,0.75)')
+  mgd.addColorStop(1, 'rgba(255,150,40,0)')
+  mg.fillStyle = mgd
+  mg.fillRect(0, 0, 32, 32)
+  const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+    map: new THREE.CanvasTexture(mote),
+    color: 0xffc48a,
+    size: 0.05,
+    transparent: true,
+    opacity: 0.9,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    sizeAttenuation: true
+  }))
+  scene.add(dust)
 
   const drum = new THREE.Group()
   scene.add(drum)
@@ -299,7 +408,7 @@ export async function createRotunda(canvas, projects, hooks) {
   const sillMat = new THREE.MeshBasicMaterial({
     color: 0xffb15a,
     transparent: true,
-    opacity: 0.55,
+    opacity: 0.28,
     depthWrite: false,
     toneMapped: false
   })
@@ -308,7 +417,7 @@ export async function createRotunda(canvas, projects, hooks) {
     const y = BOTTOM_Y + ring * PITCH
     const radius = wallRadius(y) - 0.62
     const phase = ring * ((Math.PI * 2) / PER_RING) * 0.5
-    const sill = new THREE.Mesh(new THREE.RingGeometry(radius - 0.22, radius + 0.05, 96), sillMat)
+    const sill = new THREE.Mesh(new THREE.RingGeometry(radius - 0.06, radius + 0.015, 80), sillMat)
     sill.rotation.x = -Math.PI / 2
     sill.position.y = y - SCREEN_H / 2 - 0.05
     drum.add(sill)
@@ -570,6 +679,24 @@ export async function createRotunda(canvas, projects, hooks) {
 
     playRate = 0.22 + Math.min(3.2, speed * 12)
     const time = clock.elapsedTime
+    shaftMat.uniforms.uTime.value = time
+    shaftMat.uniforms.uGlow.value = progress
+    floorMat.uniforms.uTime.value = time
+    floorMat.uniforms.uGlow.value = 0.4 + progress * 0.8
+    for (let s = 0; s < shaftLights.length; s++) shaftLights[s].uniforms.uTime.value = time
+    const breathe = reduce ? 1 : 1 + Math.sin(time * 1.15) * 0.012
+    observer.scale.y = breathe
+    observer.position.y = (obsH * breathe) / 2
+    if (!reduce) {
+      const attr = dust.geometry.attributes.position
+      const rise = dt * (0.12 + playRate * 0.08)
+      for (let i = 0; i < attr.count; i++) {
+        let y = attr.getY(i) + rise * (0.4 + (i % 5) * 0.15)
+        if (y > 14.2) y = 0.3
+        attr.setY(i, y)
+      }
+      attr.needsUpdate = true
+    }
     for (let i = 0; i < screens.length; i++) {
       const uniforms = screens[i].material.uniforms
       uniforms.uTime.value = time
