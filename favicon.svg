@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs>
+  <linearGradient id="fv-gGold" x1="376" y1="320" x2="512" y2="700" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#FBEBC0"/><stop offset=".35" stop-color="#E6C98A"/><stop offset=".7" stop-color="#C9A45E"/><stop offset="1" stop-color="#A9823F"/>
+  </linearGradient>
+  <linearGradient id="fv-gGoldDeep" x1="420" y1="430" x2="500" y2="560" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#B08C4C"/><stop offset="1" stop-color="#7A5E2E"/>
+  </linearGradient>
+  <linearGradient id="fv-gGoldDiag" x1="400" y1="700" x2="512" y2="540" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#C9A45E"/><stop offset=".5" stop-color="#E2C483"/><stop offset="1" stop-color="#F3DC9B"/>
+  </linearGradient>
+  <linearGradient id="fv-gPlat" x1="512" y1="320" x2="690" y2="700" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".4" stop-color="#E3E6EB"/><stop offset=".75" stop-color="#B9BFC9"/><stop offset="1" stop-color="#8E95A1"/>
+  </linearGradient>
+  <linearGradient id="fv-gPlatDeep" x1="540" y1="430" x2="600" y2="540" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#9AA1AC"/><stop offset="1" stop-color="#6C7380"/>
+  </linearGradient>
+  <linearGradient id="fv-gSpireL" x1="485" y1="140" x2="512" y2="560" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#FFF4D6"/><stop offset=".3" stop-color="#F1DAA4"/><stop offset=".65" stop-color="#D9B66B"/><stop offset="1" stop-color="#A8843F"/>
+  </linearGradient>
+  <linearGradient id="fv-gSpireR" x1="512" y1="140" x2="538" y2="560" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#DDE1E7"/><stop offset=".7" stop-color="#AEB5C0"/><stop offset="1" stop-color="#7F8691"/>
+  </linearGradient>
+
+  <radialGradient id="fv-bg" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#16161C"/><stop offset="1" stop-color="#040406"/></radialGradient>
+  <linearGradient id="fv-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3DC9B"/><stop offset=".5" stop-color="#8E95A1"/><stop offset="1" stop-color="#C9A45E"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="62" height="62" rx="14" fill="url(#fv-bg)" stroke="url(#fv-ring)" stroke-opacity=".55" stroke-width="1.2"/>
+<g transform="translate(32 33) scale(0.092) translate(-536 -419)">
+
+<!-- LEFT LOWER DIAGONAL -->
+<polygon points="377,704 512,556 512,530 470,566 424,604" fill="url(#fv-gGoldDiag)"/>
+<polygon points="512,530 470,566 424,604 424,596 470,558 512,524" fill="#FFF1CC" opacity=".28"/>
+<!-- LEFT STEM -->
+<polygon points="377,428 424,466 424,612 377,704" fill="url(#fv-gGold)"/>
+<polygon points="377,428 383,433 383,694 377,704" fill="#FFF3D0" opacity=".35"/>
+<polygon points="419,462 424,466 424,612 419,608" fill="#6E5428" opacity=".4"/>
+<!-- LEFT ROOF -->
+<polygon points="484,317 377,424 377,447 404,447 484,368" fill="url(#fv-gGold)"/>
+<polygon points="404,447 484,368 484,392 425,450 424,466 410,456" fill="url(#fv-gGoldDeep)"/>
+
+<!-- RIGHT ROOF -->
+<polygon points="539,317 646,424 646,447 619,447 539,368" fill="url(#fv-gPlat)"/>
+<polygon points="619,447 539,368 539,392 598,450 600,462 613,456" fill="url(#fv-gPlatDeep)"/>
+<!-- RIGHT BOWL DIAGONAL -->
+<polygon points="646,424 646,447 520,562 512,556 512,532 619,447" fill="url(#fv-gPlat)"/>
+<!-- MIDDLE ARM -->
+<polygon points="524,512 670,512 654,530 654,547 543,547" fill="url(#fv-gPlat)"/>
+<polygon points="524,512 670,512 664,519 530,519" fill="#FFFFFF" opacity=".4"/>
+<polygon points="543,547 654,547 654,540 548,540" fill="#7C838E" opacity=".5"/>
+<!-- RIGHT LEG -->
+<polygon points="512,556 540,540 695,704 632,704" fill="url(#fv-gPlat)"/>
+<polygon points="512,556 522,551 650,704 632,704" fill="#FFFFFF" opacity=".22"/>
+
+<!-- SPIRE -->
+<polygon points="512,134 485,212 485,322 496,480 512,560" fill="url(#fv-gSpireL)"/>
+<polygon points="512,134 539,212 539,322 528,480 512,560" fill="url(#fv-gSpireR)"/>
+<polygon points="512,134 509,212 511,560 512,560" fill="#FFFFFF" opacity=".3"/>
+<path d="M512,190 C515,207 520,212 535,215 C520,218 515,223 512,241 C509,223 504,218 489,215 C504,212 509,207 512,190 Z" fill="#040405"/>
+
+</g>
+</svg>

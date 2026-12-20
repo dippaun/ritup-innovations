@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verve Bio</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f7fbfa; color:#14211d; font-family:"Segoe UI", Helvetica, Arial, sans-serif; }
+  nav { display:flex; justify-content:space-between; padding:16px 28px; border-bottom:1px solid #d5e6e0; }
+  header { padding:36px 28px 10px; }
+  h1 { font-family: Georgia, serif; font-weight:400; font-size:56px; margin:0; }
+  .filters { display:flex; gap:8px; padding:12px 28px 18px; }
+  .filters button { border:1px solid #c9ddd6; background:#fff; border-radius:999px; padding:8px 12px; cursor:pointer; }
+  .filters button.on { background:#14211d; color:#fff; }
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; padding:0 28px 28px; }
+  article { background:#fff; border:1px solid #d5e6e0; padding:16px; min-height:160px; }
+  article img { width:100%; height:120px; object-fit:cover; display:block; margin-bottom:10px; }
+  .k { color:#3d6b5e; font-size:12px; letter-spacing:.12em; }
+  strong { font-size:28px; display:block; margin-top:8px; }
+  .foot { padding:10px 28px 70px; max-width:60ch; line-height:1.5; }
+</style>
+</head>
+<body>
+<nav><strong>VERVE BIO</strong><span>DIAGNOSTICS</span></nav>
+<header><p class="k">PANEL</p><h1>The result, on one card.</h1></header>
+<div class="filters">
+  <button class="on" data-f="all">All</button>
+  <button data-f="run">Runs</button>
+  <button data-f="lab">Labs</button>
+</div>
+<section class="cards">
+  <article data-f="run"><span class="k">RUN 1842</span><strong>Clear</strong><p>Reported 06:12. No flag.</p></article>
+  <article data-f="lab"><img src="../images/projects/project-08.jpg" alt="Glass laboratory bench"><span class="k">LAB B</span><strong>Online</strong><p>Bench three. Morning window.</p></article>
+  <article data-f="run"><span class="k">RUN 1843</span><strong>Review</strong><p>Held for a second read.</p></article>
+  <article data-f="lab"><span class="k">PARTNERS</span><strong>6</strong><p>Same card. Same type.</p></article>
+  <article data-f="run"><span class="k">TURNAROUND</span><strong>5.4 h</strong><p>Median this week.</p></article>
+  <article data-f="lab"><span class="k">AUDIT</span><strong>Today</strong><p>Who opened the result.</p></article>
+</section>
+<p class="foot">Verve is a desk for results. It does not invent a protocol. It shows the number, the lab, and the person who signed it.</p>
+<script>
+  document.querySelectorAll('.filters button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach((n) => n.classList.remove('on'))
+    b.classList.add('on')
+    const f = b.dataset.f
+    document.querySelectorAll('.cards article').forEach((c) => {
+      c.style.display = f === 'all' || c.dataset.f === f ? '' : 'none'
+    })
+  }))
+</script>
+</body>
+</html>

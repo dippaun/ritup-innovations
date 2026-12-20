@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aether Cloud</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; background:#070b18; color:#e8eeff; font-family:"Segoe UI", Helvetica, Arial, sans-serif; }
+  nav { display:flex; justify-content:space-between; padding:16px 24px; color:#8ea2ff; letter-spacing:.18em; font-size:12px; }
+  header { padding:28px 24px 8px; display:flex; justify-content:space-between; align-items:flex-end; }
+  h1 { font-family: Georgia, serif; font-weight:400; font-size:58px; margin:0; }
+  .regions { display:flex; gap:8px; padding:12px 24px; }
+  .regions button { background:#101735; color:#e8eeff; border:1px solid #2a3870; border-radius:999px; padding:8px 12px; cursor:pointer; }
+  .regions button.on { background:#8ea2ff; color:#070b18; border-color:#8ea2ff; }
+  .board { display:grid; grid-template-columns:1.3fr .7fr; gap:12px; padding:8px 24px 24px; }
+  img { width:100%; height:360px; object-fit:cover; display:block; border-radius:12px; }
+  aside { background:#101735; border-radius:12px; padding:16px; }
+  li { list-style:none; border-top:1px solid #24315f; padding:10px 0; display:flex; justify-content:space-between; }
+  ul { margin:0; padding:0; }
+  #status { min-height:24px; color:#8ea2ff; padding:0 24px 80px; }
+</style>
+</head>
+<body>
+<nav><span>AETHER CLOUD</span><span>GPU · LIVE</span></nav>
+<header><h1>The cluster stays up.</h1><p>Midnight indigo. No mystery graphs.</p></header>
+<div class="regions">
+  <button class="on" data-r="bom">bom-1 · 41 ms</button>
+  <button data-r="iad">iad-1 · 88 ms</button>
+  <button data-r="fra">fra-2 · 102 ms</button>
+</div>
+<section class="board">
+  <img src="../images/projects/project-05.jpg" alt="Rows of compute in blue light">
+  <aside>
+    <ul>
+      <li><span>Jobs</span><strong id="jobs">128</strong></li>
+      <li><span>Queue</span><strong>4</strong></li>
+      <li><span>GPUs</span><strong>640</strong></li>
+      <li><span>Region</span><strong id="region">bom-1</strong></li>
+    </ul>
+  </aside>
+</section>
+<p id="status">bom-1 healthy. Preview environments in 38 seconds.</p>
+<img src="../images/projects/project-12.jpg" alt="Earth seen from the night side" style="width:calc(100% - 48px);margin:0 24px 80px;height:42vh;">
+<script>
+  const copy = { bom:'bom-1 healthy. Preview environments in 38 seconds.', iad:'iad-1 warm standby. Failover armed.', fra:'fra-2 edge. Tracing on every build.' }
+  document.querySelectorAll('.regions button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.regions button').forEach((n) => n.classList.remove('on'))
+    b.classList.add('on')
+    document.getElementById('region').textContent = b.dataset.r + '-1'
+    document.getElementById('status').textContent = copy[b.dataset.r]
+  }))
+</script>
+</body>
+</html>

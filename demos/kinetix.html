@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetix Robotics</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f4f5f6; color:#16181c; font-family:"Segoe UI", Helvetica, Arial, sans-serif; }
+  nav { display:flex; justify-content:space-between; padding:16px 24px; border-bottom:4px solid #ff6a1a; }
+  nav strong { letter-spacing:.14em; }
+  .hero { display:grid; grid-template-columns:1.1fr .9fr; }
+  img { width:100%; height:78vh; object-fit:cover; background:#fff; }
+  .panel { padding:36px 32px; }
+  h1 { font-size:54px; letter-spacing:-.04em; margin:8px 0; }
+  .orange { color:#ff6a1a; letter-spacing:.16em; font-size:12px; }
+  .specs { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px; }
+  .specs button { text-align:left; background:#fff; border:1px solid #ddd; padding:14px; cursor:pointer; }
+  .specs button.on { border-color:#ff6a1a; }
+  .specs strong { display:block; font-size:22px; }
+  #readout { min-height:48px; }
+  .note { padding:28px 24px 80px; max-width:60ch; line-height:1.5; }
+</style>
+</head>
+<body>
+<nav><strong>KINETIX</strong><span>LAB 03 · PUNE</span></nav>
+<section class="hero">
+  <img src="../images/projects/project-04.jpg" alt="Humanoid robot in the lab">
+  <div class="panel">
+    <p class="orange">HUMANOID · SHIFT READY</p>
+    <h1>A body for the aisle.</h1>
+    <p>Built to carry, count, and stop when a person is in the row. The orange is not decoration. It is the stop.</p>
+    <div class="specs">
+      <button class="on" data-t="Reach 1.8 m. Payload 8 kg. Soft stop under 40 ms."><strong>Reach</strong>1.8 m</button>
+      <button data-t="Battery 4.2 h. Hot swap in the cage, not in the aisle."><strong>Shift</strong>4.2 h</button>
+      <button data-t="A person remains in the loop. The robot does not decide alone."><strong>Loop</strong>Human</button>
+      <button data-t="Twelve units on the floor this month. All of them can be halted by hand."><strong>Fleet</strong>12</button>
+    </div>
+    <p id="readout">Reach 1.8 m. Payload 8 kg. Soft stop under 40 ms.</p>
+  </div>
+</section>
+<p class="note">Kinetix does not ship a machine that cannot be stopped by the nearest person. That is the whole product.</p>
+<script>
+  document.querySelectorAll('.specs button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.specs button').forEach((n) => n.classList.remove('on'))
+    b.classList.add('on')
+    document.getElementById('readout').textContent = b.dataset.t
+  }))
+</script>
+</body>
+</html>
